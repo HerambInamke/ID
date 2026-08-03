@@ -5,6 +5,7 @@ const claimSchema = new mongoose.Schema({
   name: { type: String, required: true, trim: true },
   email: { type: String, required: true, lowercase: true, trim: true },
   claimAmount: { type: Number, required: true, min: 0, index: true },
+  category: { type: String, default: 'General', trim: true },
   description: { type: String, required: true, trim: true },
   documentPath: { type: String, default: null }, documentOriginalName: { type: String, default: null },
   status: { type: String, enum: CLAIM_STATUSES, default: 'Pending', index: true },

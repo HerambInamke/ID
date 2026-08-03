@@ -29,6 +29,13 @@ router.get(
   claims.getAllClaims,
 );
 
+router.get(
+  '/stats',
+  requireAuth,
+  requireRole(USER_ROLES.INSURER),
+  claims.getClaimsStats,
+);
+
 router.get('/:id', requireAuth, claims.getClaimById);
 
 router.patch(

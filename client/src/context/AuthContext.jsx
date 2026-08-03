@@ -1,24 +1,22 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+/* eslint-disable react-refresh/only-export-components */
+import { createContext, useContext, useState } from 'react';
 import { loginRequest } from '../api/claims';
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
+  const [user, setUser] = useState(() => {
     try {
       const token = localStorage.getItem('claims_token');
       const storedUser = localStorage.getItem('claims_user');
-      if (token && storedUser) setUser(JSON.parse(storedUser));
+      if (token && storedUser) return JSON.parse(storedUser);
     } catch {
       localStorage.removeItem('claims_token');
       localStorage.removeItem('claims_user');
-    } finally {
-      setLoading(false);
     }
-  }, []);
+    return null;
+  });
+  const [loading] = useState(false);
 
   const login = async (email, password) => {
     const result = await loginRequest(email, password);
