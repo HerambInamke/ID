@@ -45,6 +45,7 @@ const createClaim = asyncHandler(async (req, res) => {
     name: req.body.name,
     email: req.body.email,
     claimAmount: req.body.claimAmount,
+    category: req.body.category || 'General',
     description: req.body.description,
     documentPath: req.file ? `/uploads/${req.file.filename}` : null,
     documentOriginalName: req.file ? req.file.originalname : null,
@@ -161,10 +162,72 @@ const updateClaim = asyncHandler(async (req, res) => {
   res.json({ data: { claim } });
 });
 
+const getClaimsStats = asyncHandler(async (req, res) => {
+  const stats = await Claim.aggregate([
+    {
+      $facet: {
+        counts: [
+          {
+            $group: {
+              _id: '$status',
+              count: { $sum: 1 },
+              totalClaimed: { $sum: '$claimAmount' },
+              totalApproved: { $sum: { $ifNull: ['$approvedAmount', 0] } },
+            },
+          },
+        ],
+        reviewedByMe: [
+          {
+            $match: {
+              reviewedBy: new mongoose.Types.ObjectId(req.user.id),
+            },
+          },
+          {
+            $count: 'count',
+          },
+        ],
+        totals: [
+          {
+            $group: {
+              _id: null,
+              totalClaims: { $sum: 1 },
+              totalClaimedAmount: { $sum: '$claimAmount' },
+              totalApprovedAmount: { $sum: { $ifNull: ['$approvedAmount', 0] } },
+            },
+          },
+        ],
+      },
+    },
+  ]);
+
+  const countsResult = stats[0].counts || [];
+  const totalsResult = stats[0].totals[0] || { totalClaims: 0, totalClaimedAmount: 0, totalApprovedAmount: 0 };
+  const reviewedByMeCount = stats[0].reviewedByMe[0]?.count || 0;
+
+  const summary = {
+    totalClaims: totalsResult.totalClaims,
+    pendingClaims: 0,
+    approvedClaims: 0,
+    rejectedClaims: 0,
+    totalClaimedAmount: totalsResult.totalClaimedAmount,
+    totalApprovedAmount: totalsResult.totalApprovedAmount,
+    reviewedByMeCount,
+  };
+
+  countsResult.forEach((item) => {
+    if (item._id === 'Pending') summary.pendingClaims = item.count;
+    if (item._id === 'Approved') summary.approvedClaims = item.count;
+    if (item._id === 'Rejected') summary.rejectedClaims = item.count;
+  });
+
+  res.json({ data: summary });
+});
+
 module.exports = {
   createClaim,
   getMyClaims,
   getAllClaims,
   getClaimById,
   updateClaim,
+  getClaimsStats,
 };

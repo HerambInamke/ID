@@ -18,6 +18,10 @@ const createClaimValidator = [
     .isFloat({ gt: 0 })
     .withMessage('Claim amount must be greater than zero')
     .toFloat(),
+  body('category')
+    .optional()
+    .trim()
+    .isString(),
   body('description')
     .trim()
     .isString()
