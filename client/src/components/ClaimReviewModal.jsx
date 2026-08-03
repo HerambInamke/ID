@@ -99,12 +99,12 @@ export default function ClaimReviewModal({ claim, onClose }) {
                   <h4 style={{ margin: '8px 0' }}>Uploaded Receipt Preview</h4>
                   <DocumentViewer documentPath={claim.documentPath} />
                   <a href={`${FILE_BASE_URL}${claim.documentPath}`} download className="button button-secondary" target="_blank" rel="noreferrer" style={{ marginTop: '10px', display: 'inline-block', width: '100%', textAlign: 'center', textDecoration: 'none' }}>
-                    📥 Download Original Document
+                    Download original document
                   </a>
                 </div>
               ) : (
                 <div style={{ padding: '24px', textAlign: 'center', background: 'var(--color-bg)', borderRadius: '8px', border: '1px solid var(--color-border)', color: 'var(--color-text-muted)' }}>
-                  📄 No receipt uploaded for this claim.
+                  No receipt uploaded for this claim.
                 </div>
               )}
             </div>
@@ -129,7 +129,7 @@ export default function ClaimReviewModal({ claim, onClose }) {
                         transition: 'all 0.2s ease',
                       }}
                     >
-                      ✓ Approve
+                      Approve
                     </button>
                     <button 
                       type="button" 
@@ -143,7 +143,7 @@ export default function ClaimReviewModal({ claim, onClose }) {
                         transition: 'all 0.2s ease',
                       }}
                     >
-                      ✗ Reject
+                      Reject
                     </button>
                   </div>
                 </div>

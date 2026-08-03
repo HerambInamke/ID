@@ -54,7 +54,7 @@ function ClaimTimeline({ claim }) {
       {steps.map((step, idx) => (
         <div key={idx} className={`timeline-step ${step.status}`}>
           <div className="timeline-dot">
-            {step.status === 'completed' || step.status === 'approved' ? '✓' : step.status === 'rejected' ? '✗' : idx + 1}
+            {idx + 1}
           </div>
           <div className="timeline-content">
             <span className="timeline-label">{step.label}</span>
@@ -121,7 +121,7 @@ function ClaimDetailsModal({ claim, onClose }) {
                 <DocumentViewer documentPath={claim.documentPath} />
               </div>
               <a href={`${FILE_BASE_URL}${claim.documentPath}`} download className="button button-secondary download-btn" target="_blank" rel="noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}>
-                📥 Download Document
+                Download document
               </a>
             </div>
           )}
@@ -226,8 +226,8 @@ function DragDropUpload({ file, setFile }) {
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
-            <div className="upload-icon" style={{ fontSize: '32px' }}>📁</div>
-            <p className="main-text" style={{ margin: 0, fontWeight: 500 }}>Drag & drop files here, or <span style={{ color: 'var(--color-primary)', textDecoration: 'underline' }}>browse</span></p>
+            <div className="upload-icon" style={{ fontSize: '32px', color: 'var(--color-text-muted)' }}>Document</div>
+            <p className="main-text" style={{ margin: 0, fontWeight: 500 }}>Drag and drop files here, or <span style={{ color: 'var(--color-primary)', textDecoration: 'underline' }}>browse</span></p>
             <p className="sub-text" style={{ margin: 0, fontSize: '0.85em', color: 'var(--color-text-muted)' }}>Supports PDF, JPG, PNG, WEBP (Max 5MB)</p>
           </div>
         )}
@@ -439,7 +439,7 @@ export default function PatientDashboard() {
                   onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
                   disabled={currentPage === 1}
                 >
-                  ◀ Prev
+                  Previous
                 </button>
                 <span style={{ alignSelf: 'center', fontWeight: 600, color: 'var(--color-text-muted)' }}>
                   Page {currentPage} of {totalPages}
@@ -449,7 +449,7 @@ export default function PatientDashboard() {
                   onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
                   disabled={currentPage === totalPages}
                 >
-                  Next ▶
+                  Next
                 </button>
               </div>
             )}
@@ -484,7 +484,6 @@ function ClaimsTable({ isLoading, error, claims, onSelectClaim }) {
   if (!claims.length) {
     return (
       <div className="card empty-state" style={{ textAlign: 'center', padding: '40px 20px', color: 'var(--color-text-muted)' }}>
-        <div style={{ fontSize: '48px', marginBottom: '12px' }}>🔍</div>
         <h3>No claims found</h3>
         <p>Try clearing your search query or submit a new claim above.</p>
       </div>
