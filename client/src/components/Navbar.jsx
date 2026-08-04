@@ -12,10 +12,12 @@ export default function Navbar() {
 
   return (
     <header className="navbar">
-      <strong>Claims Management Platform</strong>
-      <div className="nav-user">
-        <span>{user.name} · {user.role}</span>
-        <button className="button button-secondary" type="button" onClick={handleLogout}>Log out</button>
+      <div className="navbar-brand">Claims Management Platform</div>
+      <div className="navbar-user">
+        <span className="navbar-meta">{user.name} · {user.role}</span>
+        <button className="button button-secondary" type="button" onClick={handleLogout}>
+          Log out
+        </button>
       </div>
     </header>
   );
