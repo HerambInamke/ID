@@ -358,7 +358,7 @@ export default function PatientDashboard() {
                 
                 <div className="form-group">
                   <label htmlFor="claim-email">Email</label>
-                  <input id="claim-email" name="email" type="email" placeholder="john@example.com" required />
+                  <input id="claim-email" name="email" type="email" placeholder="heramb@example.com" required />
                 </div>
                 
                 <div className="form-group">
